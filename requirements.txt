@@ -1,0 +1,32 @@
+# CartoucheAI MVP — pip install -r requirements.txt (Python 3.11+, CPU only)
+# Conda users: prefer conda env create -f environment.yml
+
+# Core scientific stack
+numpy==1.26.4
+pandas==2.2.2
+Pillow==10.2.0
+opencv-python==4.9.0.80
+
+# Web framework
+fastapi==0.109.0
+uvicorn==0.27.0
+pydantic==2.6.0
+httpx>=0.27.0
+
+# PDF & OCR (CPU); [all] = layout/table + full client deps
+PyMuPDF==1.23.26
+paddleocr[all]
+paddlepaddle
+
+# Export
+openpyxl==3.1.2
+
+# Frontend
+streamlit==1.31.0
+
+# Dev & config
+pytest==8.0.0
+python-dotenv==1.0.0
+
+# Optional (conda env has ipython; add if needed)
+# ipython

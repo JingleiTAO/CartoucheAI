@@ -1,0 +1,45 @@
+# CartoucheAI MVP — Conda environment (macOS Intel)
+# Create: conda env create -f environment.yml
+# Activate: conda activate cartouche
+
+name: cartouche
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip>=23.0
+
+  # Core scientific stack (conda for stability)
+  - numpy=1.26
+  - pandas=2.2
+  - pillow=10.2
+  - opencv=4.9
+
+  # Dev tools
+  - ipython
+
+  # pip-only packages
+  - pip:
+      # Web framework
+      - fastapi==0.109.0
+      - uvicorn==0.27.0
+      - pydantic==2.6.0
+      - httpx>=0.27.0
+
+      # PDF & OCR (use [all] for layout/table + full client deps; API calls still work)
+      - PyMuPDF==1.23.26
+      - "paddleocr[all]"
+      - paddlepaddle  # CPU build
+
+      # Export
+      - openpyxl==3.1.2
+
+      # Frontend
+      - streamlit==1.31.0
+
+      # Dev & config
+      - pytest==8.0.0
+      - python-dotenv==1.0.0

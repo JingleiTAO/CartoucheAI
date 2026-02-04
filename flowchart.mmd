@@ -1,0 +1,37 @@
+---
+config:
+  layout: dagre
+---
+flowchart TB
+    Start(["用户上传PDF图纸"]) --> CheckType@{ label: "尝试提取文字：<span style=\"background-color:\">能提取到超过 10 个字符，且不是乱码</span>" }
+    CheckType -- 是 --> VectorPath["矢量PDF路径"]
+    CheckType -- 否 --> RasterPath["扫描件路径"]
+    VectorPath --> Locate1{"定位图框：固定比例（四个角落轮询）"}
+    RasterPath --> ImageConvert["转换为图像"]
+    ImageConvert --> PreProcessing["自动纠偏（Deskewing）二值化/去噪"]
+    PreProcessing --> Locate2{"定位图框：固定比例（四个角落轮询）"}
+    Locate1 -- 找到图框 --> VectorCrop["自适应确定区域坐标"]
+    Locate1 -- 没找到图框 --> VectorSearch["全图低分辨率初扫锁定关键词"]
+    Locate2 -- 找到图框 --> RasterCrop["自适应确定区域坐标"]
+    Locate2 -- 没找到图框 --> RasterSearch["全图低分辨率初扫锁定关键词"]
+    VectorCrop --> VectorExtract["PyMuPDF提取该区域文字"]
+    RasterCrop --> OCR["PaddleOCR识别"]
+    RasterSearch --> OCR
+    VectorExtract --> Parse["字段解析器"]
+    OCR --> Parse
+    Parse --> Extract["提取字段:<br>图号/项目名/日期/设计人"]
+    Extract --> n1["置信度区间"]
+    n1 -- 达标 --> Clean["数据清洗标准化"]
+    n1 -- 不达标 --> Manual["人工校核"]
+    Clean --> Output{"输出格式"}
+    Manual --> Output
+    Output -- Excel --> Excel[("Excel目录表")]
+    Output -- CSV --> CSV[("CSV文件")]
+    Output -- 预览 --> Display["Web界面展示"]
+    Excel --> Done(["完成"])
+    CSV --> Done
+    Display --> Done
+    VectorSearch --> VectorExtract
+
+    CheckType@{ shape: diamond}
+    n1@{ shape: decision}
